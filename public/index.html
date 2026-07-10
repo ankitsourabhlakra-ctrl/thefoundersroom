@@ -1,848 +1,593 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ankit Sourabh Lakra — Solvedstories</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Founders Room — Be the one who calls it right</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#D85A30;--orange-light:#E8825A;--green:#0F6E56;--green-deep:#04342C;
+    --mint:#9FE1CB;--cream:#FBF0E7;--cream-2:#F5EDE4;--ink:#04342C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  .eyebrow{font-size:13px;letter-spacing:2px;font-weight:500;text-transform:uppercase;}
+  h2.head{font-size:clamp(25px,4vw,34px);font-weight:700;line-height:1.25;letter-spacing:-0.8px;}
+  p.lead{font-size:clamp(15px,2vw,16.5px);line-height:1.7;}
+  .btn{font-family:'DM Sans',sans-serif;font-weight:500;border:none;border-radius:9px;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s;text-decoration:none;display:inline-block;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-orange{background:var(--orange);color:#fff;}
+  .btn-orange:hover{box-shadow:0 8px 24px rgba(216,90,48,.3);}
+  .btn-green{background:var(--green-deep);color:#fff;}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
 
-    :root {
-      --bg: #0F1923;
-      --bg-card: #1C2B3A;
-      --bg-card-hover: #223244;
-      --white: #FFFFFF;
-      --warm: #E8E0D0;
-      --gold: #C9A96E;
-      --gold-dim: #8a6f3e;
-      --muted: #8A9BAD;
-      --border: rgba(201,169,110,0.2);
-    }
+  /* section-identifier logo mark (consistent across sections) */
+  .seclogo{display:inline-flex;align-items:center;gap:9px;margin-bottom:16px;}
+  .seclogo svg{flex-shrink:0;}
 
-    html { scroll-behavior: smooth; }
+  /* top progress bar */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:200;transition:width .1s linear;}
 
-    body {
-      background: var(--bg);
-      color: var(--warm);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-    }
+  /* ============ NAV ============ */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,52,44,0);transition:background .3s,padding .3s;padding:20px 0;}
+  nav.scrolled{background:rgba(4,52,44,.96);padding:13px 0;backdrop-filter:blur(8px);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;}
+  .nav-logo{display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .4s;}
+  .nav-logo.show{opacity:1;}
+  .nav-logo span{font-size:16px;font-weight:700;color:var(--cream-2);letter-spacing:-.3px;}
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{font-size:14px;color:var(--mint);text-decoration:none;transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{font-size:13px!important;color:var(--green-deep)!important;background:var(--orange-light);padding:9px 18px;border-radius:7px;font-weight:500;}
+  .nav-cta:hover{background:#fff;}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none;}}
 
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15,25,35,0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 40px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      color: var(--gold);
-      text-decoration: none;
-      letter-spacing: 0.02em;
-    }
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--warm);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
+  /* ============ HERO ============ */
+  #hero{position:relative;height:300vh;background:var(--green-deep);}
+  #hero-sticky{position:sticky;top:0;height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;overflow:hidden;}
+  #hero-bg{position:absolute;inset:24px;border-radius:14px;opacity:0;background:linear-gradient(135deg,#F5EDE4 0%,#EAD9C6 45%,#F0E4D6 100%);}
+  #hero-vignette{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 70px var(--green-deep);}
+  .hero-content{position:relative;z-index:5;width:100%;max-width:680px;}
+  #hero-svg{width:min(88vw,600px);height:auto;display:block;margin:0 auto;}
+  #scroll-cue{position:absolute;bottom:34px;left:0;right:0;font-size:12px;letter-spacing:2px;color:var(--mint);text-transform:uppercase;z-index:6;animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
+  #hero-tag{margin-top:14px;opacity:0;font-size:clamp(14px,2.4vw,19px);letter-spacing:4px;color:var(--orange);font-weight:500;text-transform:uppercase;}
+  #hero-head{opacity:0;margin-top:24px;}
+  #hero-head .h{font-size:clamp(21px,3.6vw,31px);font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.6px;}
+  #hero-head .s{font-size:clamp(14px,2vw,16px);color:#3C6B5E;line-height:1.6;margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto;}
+  #hero-head .b{margin-top:24px;font-size:15px;padding:13px 30px;}
 
-    /* HERO */
-    .hero {
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding: 80px 40px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .hero-inner {
-      max-width: 700px;
-    }
-    .hero-label {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-    }
-    .hero-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      color: var(--muted);
-      font-family: 'Playfair Display', serif;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(36px, 5vw, 60px);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.15;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .hero-role {
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--gold);
-      margin-bottom: 24px;
-      letter-spacing: 0.01em;
-    }
-    .hero-tagline {
-      font-size: 20px;
-      font-weight: 300;
-      color: var(--warm);
-      line-height: 1.6;
-      margin-bottom: 32px;
-      max-width: 580px;
-    }
-    .hero-meta {
-      font-size: 14px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    .hero-meta span {
-      margin: 0 6px;
-      color: var(--gold-dim);
-    }
-    .hero-cta {
-      margin-top: 40px;
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn-primary {
-      background: var(--gold);
-      color: #0F1923;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 12px 28px;
-      border-radius: 2px;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: opacity 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.88; }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      color: var(--warm);
-      font-size: 14px;
-      padding: 12px 28px;
-      border-radius: 2px;
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .sec{padding:clamp(54px,8vw,80px) 0;}
+  .sec-cream{background:var(--cream);}
+  .sec-green{background:var(--green-deep);}
+  .center-head{text-align:center;max-width:720px;margin:0 auto 46px;}
 
-    /* SECTIONS */
-    section {
-      padding: 100px 40px;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .section-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    .section-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 48px;
-    }
-    .section-heading {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 3.5vw, 42px);
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 56px;
-      line-height: 1.2;
-    }
+  /* WHAT WE DO */
+  .twocol{display:flex;gap:44px;align-items:center;flex-wrap:wrap;}
+  .twocol>div{flex:1;min-width:300px;}
+  .img-frame{border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-deep));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--mint);font-size:12px;letter-spacing:1px;text-transform:uppercase;}
+  .cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px;}
+  .card{background:#fff;border-radius:12px;padding:26px 22px;border-top:3px solid var(--orange);}
+  .card .t{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px;letter-spacing:-.3px;}
+  .card .d{font-size:14px;color:var(--green);line-height:1.6;opacity:.85;}
 
-    /* CAREER TIMELINE */
-    .timeline {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .timeline-item {
-      display: grid;
-      grid-template-columns: 180px 1px 1fr;
-      gap: 0 32px;
-      padding: 0 0 48px 0;
-    }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-left {
-      text-align: right;
-      padding-top: 4px;
-    }
-    .timeline-company {
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--white);
-      margin-bottom: 4px;
-    }
-    .timeline-duration {
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-    .timeline-spine {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .timeline-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--gold);
-      border: 2px solid var(--bg);
-      box-shadow: 0 0 0 2px var(--gold-dim);
-      flex-shrink: 0;
-      margin-top: 6px;
-    }
-    .timeline-line {
-      width: 1px;
-      flex: 1;
-      background: var(--border);
-      margin-top: 8px;
-    }
-    .timeline-item:last-child .timeline-line { display: none; }
-    .timeline-right { padding-top: 2px; }
-    .timeline-achievements {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .timeline-achievements li {
-      font-size: 14px;
-      color: var(--warm);
-      padding-left: 14px;
-      position: relative;
-    }
-    .timeline-achievements li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--gold-dim);
-      font-size: 12px;
-    }
+  /* FOUNDERS — photo-led vertical */
+  .founders{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:760px;margin:0 auto;}
+  .founder{background:#fff;border-radius:16px;padding:26px;text-align:center;}
+  .founder .photo{width:100%;aspect-ratio:1/1;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green-deep));display:flex;align-items:center;justify-content:center;color:var(--mint);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+  .founder .name{font-size:20px;font-weight:700;color:var(--ink);}
+  .founder .cred{font-size:13px;color:var(--orange);font-weight:500;margin:4px 0 12px;}
+  .founder .bio{font-size:14px;color:var(--green);line-height:1.6;opacity:.88;}
 
-    /* EDUCATION */
-    .edu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      margin-top: 0;
-    }
-    .edu-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 28px 32px;
-      border-radius: 2px;
-    }
-    .edu-school {
-      font-family: 'Playfair Display', serif;
-      font-size: 17px;
-      color: var(--white);
-      margin-bottom: 6px;
-    }
-    .edu-degree {
-      font-size: 13px;
-      color: var(--gold);
-      font-weight: 500;
-      margin-bottom: 12px;
-      letter-spacing: 0.02em;
-    }
-    .edu-detail {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+  /* PROBLEM */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-bottom:48px;}
+  .stat{background:rgba(255,255,255,.05);border-radius:12px;padding:30px 24px;text-align:center;}
+  .stat .big{font-size:clamp(40px,6vw,52px);font-weight:700;color:var(--orange-light);line-height:1;letter-spacing:-2px;}
+  .stat .lbl{font-size:14px;color:var(--mint);line-height:1.5;margin-top:14px;}
+  .reframe{max-width:720px;margin:0 auto;text-align:center;border-top:.5px solid rgba(159,225,203,.2);padding-top:40px;}
+  .reframe .big{font-size:clamp(20px,3vw,24px);font-weight:700;color:var(--cream-2);line-height:1.4;letter-spacing:-.4px;}
+  .reframe .p{font-size:15.5px;color:var(--mint);line-height:1.7;margin-top:20px;}
+  .src{font-size:12px;color:var(--mint);opacity:.5;margin-top:24px;}
 
-    /* BLOG */
-    .blog-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .blog-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 32px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-    .blog-card:first-child { border-top: 1px solid var(--border); }
-    .blog-card:hover .blog-title { color: var(--gold); }
-    .blog-num {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      padding-top: 4px;
-      min-width: 28px;
-      flex-shrink: 0;
-    }
-    .blog-text { flex: 1; }
-    .blog-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      color: var(--white);
-      margin-bottom: 8px;
-      transition: color 0.2s;
-    }
-    .blog-excerpt {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .blog-arrow {
-      color: var(--gold-dim);
-      font-size: 20px;
-      padding-top: 4px;
-      flex-shrink: 0;
-      transition: transform 0.2s, color 0.2s;
-    }
-    .blog-card:hover .blog-arrow { transform: translateX(4px); color: var(--gold); }
+  /* PEDAGOGY */
+  .ai-ring{position:relative;border:2px solid var(--orange);border-radius:18px;padding:32px 24px 0;margin-bottom:40px;background:rgba(216,90,48,.03);}
+  .ai-ring-label{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--cream);padding:0 14px;font-size:12px;letter-spacing:2px;color:var(--orange);font-weight:700;text-transform:uppercase;}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+  .step{background:#fff;border-radius:12px;padding:26px 22px;}
+  .step .top{display:flex;align-items:center;gap:10px;margin-bottom:13px;}
+  .step .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--green-deep);color:#fff;border-radius:7px;font-size:14px;font-weight:700;}
+  .step .nm{font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.4px;}
+  .step .d{font-size:14.5px;color:var(--green);line-height:1.6;}
+  .ai-band{margin:24px -24px 0;background:var(--orange);border-radius:0 0 16px 16px;padding:18px 24px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .ai-band span{font-size:14px;color:#fff;font-weight:500;line-height:1.5;text-align:center;max-width:640px;}
+  .outcomes{background:var(--green-deep);border-radius:14px;padding:42px 32px;}
+  /* 2x2 grid, big logo per item, no count */
+  .outcomes-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px;margin:0 auto;}
+  .outcome{background:rgba(255,255,255,.05);border-radius:12px;padding:28px 24px;text-align:center;}
+  .outcome .mark{margin-bottom:14px;}
+  .outcome .t{font-size:17px;font-weight:700;color:var(--cream-2);margin-bottom:8px;letter-spacing:-.3px;}
+  .outcome .d{font-size:14px;color:var(--mint);line-height:1.6;opacity:.85;}
+  @media(max-width:560px){.outcomes-grid{grid-template-columns:1fr;}}
 
-    /* AI PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 28px 28px 24px;
-      border-radius: 2px;
-      text-decoration: none;
-      display: block;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .project-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--gold-dim);
-    }
-    .project-tag {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 12px;
-    }
-    .project-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 18px;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-    .project-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .project-link {
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--gold-dim);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-    }
+  /* DOMAINS RADIAL */
+  #domains-radial{position:relative;width:100%;max-width:600px;height:600px;margin:20px auto 0;}
+  #spokes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  #hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;background:rgba(232,130,90,.12);border:2px solid var(--orange-light);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;}
+  #hub .hubname{font-size:16px;font-weight:700;color:var(--cream-2);letter-spacing:-.3px;margin-top:8px;}
+  #hub .hubsub{font-size:12px;color:var(--mint);opacity:.7;margin-top:4px;}
+  .dnode{position:absolute;width:104px;height:104px;margin-left:-52px;margin-top:-52px;border-radius:50%;background:var(--green);border:1.5px solid rgba(159,225,203,.3);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;color:var(--cream-2);font-size:15px;font-weight:700;}
+  .dnode:hover,.dnode.active{background:var(--orange-light);color:var(--green-deep);transform:scale(1.09);border-color:var(--orange-light);z-index:3;}
+  .dnode .pop{position:absolute;width:210px;background:#fff;color:var(--green);border-radius:10px;padding:14px 16px;font-size:13px;font-weight:400;line-height:1.5;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .2s;z-index:10;}
+  .dnode.active .pop{opacity:1;}
+  .dnode .pop b{color:var(--orange);display:block;margin-bottom:4px;font-size:13px;}
+  #domains-mobile{display:none;}
+  @media(max-width:620px){
+    #domains-radial{display:none;}
+    #domains-mobile{display:block;margin-top:8px;}
+    .dm-card{background:var(--green);border-radius:10px;padding:18px;margin-bottom:12px;}
+    .dm-card .nm{font-size:17px;font-weight:700;color:var(--cream-2);margin-bottom:6px;}
+    .dm-card .q{font-size:14px;color:var(--mint);line-height:1.55;}
+  }
 
-    /* WHAT I WORK ON */
-    .work-intro {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--warm);
-      line-height: 1.7;
-      max-width: 640px;
-      margin-bottom: 56px;
-    }
-    .work-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-    }
-    .work-item {
-      padding: 28px 32px 28px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .work-item:nth-child(odd) {
-      padding-right: 48px;
-    }
-    .work-item:nth-child(even) {
-      padding-left: 48px;
-      padding-right: 0;
-      border-left: 1px solid var(--border);
-    }
-    .work-item:nth-last-child(-n+2) {
-      border-bottom: none;
-    }
-    .work-heading {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 8px;
-      letter-spacing: 0.01em;
-    }
-    .work-desc {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .work-tools {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--gold-dim);
-      letter-spacing: 0.04em;
-    }
-    .work-closing {
-      margin-top: 56px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-      color: var(--muted);
-      font-style: italic;
-    }
-    .work-closing a {
-      color: var(--gold);
-      text-decoration: none;
-    }
-    .work-closing a:hover { text-decoration: underline; }
+  /* PROGRAMS */
+  .programs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1000px;margin:0 auto;}
+  .prog{background:var(--cream);border-radius:14px;padding:30px 26px;display:flex;flex-direction:column;position:relative;}
+  .prog.feature{border:2px solid var(--orange-light);}
+  .prog .badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--orange-light);color:var(--green-deep);font-size:11px;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:20px;text-transform:uppercase;}
+  .prog .pname{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.4px;}
+  .prog .pmeta{font-size:13px;color:var(--orange);font-weight:500;margin:4px 0 18px;}
+  .prog .pdesc{font-size:14px;color:var(--green);line-height:1.6;margin-bottom:18px;flex:1;}
+  .prog .plist{font-size:13px;color:var(--green);line-height:1.95;margin-bottom:20px;}
+  .prog .pfrom{font-size:12px;color:var(--green);opacity:.6;}
+  .prog .pprice{font-size:24px;font-weight:700;color:var(--ink);margin-bottom:16px;}
 
-    /* CONTACT */
-    .contact-inner {
-      max-width: 600px;
-    }
-    .contact-inner p {
-      font-size: 18px;
-      color: var(--warm);
-      margin-bottom: 40px;
-      line-height: 1.7;
-      font-weight: 300;
-    }
-    .contact-links {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .contact-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .contact-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      min-width: 80px;
-    }
-    .contact-value {
-      font-size: 15px;
-      color: var(--warm);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .contact-value:hover { color: var(--gold); }
+  /* WHY US */
+  .why-claim{max-width:760px;margin:0 auto 36px;background:#fff;border-radius:14px;padding:32px;border-left:4px solid var(--orange);}
+  .why-claim .t{font-size:17px;color:var(--ink);line-height:1.6;font-weight:500;}
+  .why3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:900px;margin:0 auto;}
+  .why3 .c{background:#fff;border-radius:12px;padding:24px;}
+  .why3 .t{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+  .why3 .d{font-size:14px;color:var(--green);line-height:1.6;opacity:.85;}
 
-    /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 40px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--muted);
-    }
+  /* COLLEGES */
+  .colleges{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;max-width:920px;margin:0 auto;}
+  .colleges .c{background:rgba(255,255,255,.05);border-radius:12px;padding:26px 22px;}
+  .colleges .t{font-size:16px;font-weight:700;color:var(--cream-2);margin-bottom:8px;}
+  .colleges .d{font-size:14px;color:var(--mint);line-height:1.6;opacity:.85;}
 
-    /* RESPONSIVE */
-    @media (max-width: 768px) {
-      /* NAV — hide text links, show brand only on small screens */
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
-
-      /* HERO */
-      .hero { padding: 72px 20px 60px; min-height: auto; }
-      .hero-avatar { width: 68px; height: 68px; font-size: 22px; margin-bottom: 24px; }
-      .hero h1 { font-size: 32px; }
-      .hero-role { font-size: 15px; }
-      .hero-tagline { font-size: 17px; }
-      .hero-meta { font-size: 13px; line-height: 1.8; }
-      .hero-cta { flex-direction: column; gap: 12px; }
-      .btn-primary, .btn-ghost { text-align: center; padding: 14px 24px; }
-
-      /* SECTIONS */
-      section { padding: 64px 20px; }
-      .section-heading { font-size: 26px; margin-bottom: 36px; }
-
-      /* TIMELINE */
-      .timeline-item { grid-template-columns: 1fr; gap: 0; }
-      .timeline-left { text-align: left; margin-bottom: 10px; }
-      .timeline-spine { display: none; }
-      .timeline-right { padding-left: 0; }
-
-      /* EDUCATION */
-      .edu-grid { grid-template-columns: 1fr; }
-
-      /* BLOG */
-      .blog-card { gap: 16px; padding: 22px 0; }
-      .blog-arrow { display: none; }
-      .blog-title { font-size: 16px; }
-      .blog-excerpt { font-size: 13px; }
-
-      /* PROJECTS */
-      .projects-grid { grid-template-columns: 1fr; }
-
-      /* WORK ON */
-      .work-grid { grid-template-columns: 1fr; }
-      .work-item { padding: 20px 0 !important; border-left: none !important; }
-      .work-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
-      .work-item:last-child { border-bottom: none; }
-
-      /* CONTACT */
-      .contact-inner p { font-size: 16px; }
-      .contact-row { flex-direction: column; gap: 4px; align-items: flex-start; }
-
-      footer { padding: 24px 20px; }
-    }
-
-    /* Very small screens (iPhone SE etc) */
-    @media (max-width: 380px) {
-      .hero h1 { font-size: 28px; }
-      .hero-tagline { font-size: 15px; }
-    }
-  </style>
+  /* CTA / FOOTER */
+  #cta{background:var(--cream);padding:clamp(56px,9vw,72px) 0;text-align:center;}
+  #cta h2{font-size:clamp(27px,5vw,36px);font-weight:700;color:var(--ink);line-height:1.22;letter-spacing:-.8px;max-width:600px;margin:0 auto 18px;}
+  #cta .sub{font-size:16px;color:var(--green);line-height:1.6;max-width:480px;margin:0 auto 32px;opacity:.85;}
+  #cta .sign{font-size:14px;color:var(--green);margin-top:20px;opacity:.8;letter-spacing:.5px;}
+  footer{border-top:.5px solid rgba(15,110,86,.2);margin-top:48px;padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--green);opacity:.7;}
+  footer a{color:var(--green);text-decoration:none;}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="index.html" class="nav-brand">Solvedstories</a>
-  <ul class="nav-links">
-    <li><a href="about.html">About</a></li>
-    <li><a href="#career">Career</a></li>
-    <li><a href="#blog">Blog</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <div class="nav-logo" id="navLogo">
+      <svg width="34" height="24" viewBox="0 0 40 28" aria-hidden="true">
+        <path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/>
+      </svg>
+      <span>The Founders Room</span>
+    </div>
+    <div class="nav-links">
+      <a href="#method">Method</a>
+      <a href="#programs">Programs</a>
+      <a href="#colleges">For Colleges</a>
+      <a href="#cta" class="nav-cta">Request Proposal</a>
+    </div>
+  </div>
 </nav>
 
 <!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-label">Solvedstories.in</div>
-    <div class="hero-avatar">A</div>
-    <h1>Ankit Sourabh Lakra</h1>
-    <div class="hero-role">Operations &amp; Growth Leader &nbsp;|&nbsp; Customer Experience</div>
-    <p class="hero-tagline">I build systems that scale, retain, and deliver — across EdTech's most complex environments.</p>
-    <div class="hero-meta">
-      10+ years <span>·</span> IIM Ahmedabad <span>·</span> Solving problems for Schools, Teachers, Students
-    </div>
-    <div class="hero-cta">
-      <a href="#blog" class="btn-primary">Read the Stories</a>
-      <a href="#contact" class="btn-ghost">Get in Touch</a>
-    </div>
-  </div>
-</div>
+<section id="hero">
+  <div id="hero-sticky">
+    <div id="hero-bg"></div>
+    <div id="hero-vignette"></div>
+    <div class="hero-content">
+      <svg id="hero-svg" viewBox="0 0 600 240" aria-label="The Founders Room logo">
+        <!-- LEFT bracket (toolbox/container, fixed-shape, spreads left) -->
+        <path id="lb" d="M214 60 H196 V180 H214" fill="none" stroke="#E8825A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- RIGHT bracket (spreads right) -->
+        <path id="rb" d="M386 60 H404 V180 H386" fill="none" stroke="#E8825A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- wordmark, revealed between brackets -->
+        <text id="l1" x="300" y="112" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#06463A" opacity="0" style="letter-spacing:-1.5px;">The Founders</text>
+        <text id="l2" x="297" y="162" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#0F6E56" opacity="0" style="letter-spacing:-1.5px;">Room</text>
+        <!-- dot: inside right bracket at rest -> full stop after Room -->
+        <circle id="dot" cx="372" cy="120" r="6" fill="#9FE1CB"/>
+      </svg>
 
-<hr class="section-divider" />
-
-<!-- WHAT I WORK ON -->
-<section id="work">
-  <div class="section-label">What I Work On</div>
-  <h2 class="section-heading">Where I can help</h2>
-  <p class="work-intro">I take on problems at the intersection of operations, growth, and customer experience — usually in fast-scaling environments where the system hasn't caught up with the ambition.</p>
-
-  <div class="work-grid">
-    <div class="work-item">
-      <div class="work-heading">Customer Retention &amp; Onboarding</div>
-      <div class="work-desc">Building the structures that turn a signed contract into a genuinely retained customer. Milestone frameworks, early warning systems, field team playbooks.</div>
+      <div id="hero-tag">Unlearn-Relearn-Apply</div>
+      <div id="hero-head">
+        <div class="h">We make students ready with business instincts for workplaces now transformed by AI.</div>
+        <div class="s">Through real simulations under pressure, they move beyond theory into thinking — building the judgment to run a business and the fluency to use AI well.</div>
+        <a href="#programs" class="btn btn-orange b">Explore our programs &nbsp;&rarr;</a>
+      </div>
     </div>
-    <div class="work-item">
-      <div class="work-heading">Revenue Operations &amp; Lead Management</div>
-      <div class="work-desc">Designing lead journeys with well-defined stages, marketing automations, and nurture workflows.</div>
-      <div class="work-tools">Leadsquared · HubSpot · Zapier · Calendly</div>
-    </div>
-    <div class="work-item">
-      <div class="work-heading">Process &amp; Cost Optimisation</div>
-      <div class="work-desc">Finding the gaps in existing processes that are quietly costing bandwidth, time, and money. Improving turnaround times, conversion rates, and resource utilisation without adding headcount.</div>
-    </div>
-    <div class="work-item">
-      <div class="work-heading">Program Design at Scale</div>
-      <div class="work-desc">Designing and running large customer-facing programs — rewards, assessments, engagement initiatives — where fairness, trust, and logistics all have to work together.</div>
-    </div>
-    <div class="work-item">
-      <div class="work-heading">AI Workflow Integration</div>
-      <div class="work-desc">Identifying where manual, high-effort work in ops and customer success can be eliminated or accelerated. Building tools rather than just using them.</div>
-      <div class="work-tools">Make.com · Vercel · Claude · Zapier</div>
-    </div>
-    <div class="work-item">
-      <div class="work-heading">Strategy &amp; Growth Operations</div>
-      <div class="work-desc">Translating organisational goals into execution systems across functions. The kind of work that sits between strategy and delivery and often has no clear owner.</div>
-    </div>
-  </div>
-
-  <div class="work-closing">
-    Open to both full-time roles and consulting engagements. &nbsp;<a href="#contact">Get in touch →</a>
+    <div id="scroll-cue">Scroll to enter &nbsp;&darr;</div>
   </div>
 </section>
 
-<hr class="section-divider" />
-
-<!-- CAREER JOURNEY -->
-<section id="career">
-  <div class="section-label">Career Journey</div>
-  <h2 class="section-heading">Where the problems got solved</h2>
-
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-company">LEAD Group</div>
-        <div class="timeline-duration">3 yrs 9 mo</div>
+<!-- S2 WHAT WE DO -->
+<section class="sec sec-cream" id="method">
+  <div class="wrap">
+    <div class="twocol reveal">
+      <div>
+        <div class="seclogo">
+          <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+          <span class="eyebrow" style="color:var(--orange);">That's what we do</span>
+        </div>
+        <h2 class="head" style="margin-bottom:22px;">We don't lecture business —<br>we simulate it.</h2>
+        <p class="lead" style="color:var(--green);">Students step into real situations that India's fastest-growing startups faced while scaling — not textbook cases or 30-year-old studies, but the actual calls operators made to build and grow their verticals.</p>
+        <p class="lead" style="color:var(--green);margin-top:14px;">They decide under pressure, live the consequences, and build the judgment to run a business in the age of AI.</p>
       </div>
-      <div class="timeline-spine">
-        <div class="timeline-dot"></div>
-        <div class="timeline-line"></div>
-      </div>
-      <div class="timeline-right">
-        <ul class="timeline-achievements">
-          <li>92%+ Gross Revenue Retention achieved</li>
-          <li>Built India's Largest School Rewards Program</li>
-          <li>School Onboarding Attrition from 25% → 10%</li>
-        </ul>
+      <div>
+        <div class="img-frame" style="aspect-ratio:4/3;overflow:hidden;">
+          <img src="images/workshop.png" alt="We simulate business" style="width:100%;height:100%;object-fit:cover;">
+        </div>
       </div>
     </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-company">Think &amp; Learn (BYJU'S)</div>
-        <div class="timeline-duration">2 yrs 2 mo</div>
-      </div>
-      <div class="timeline-spine">
-        <div class="timeline-dot"></div>
-        <div class="timeline-line"></div>
-      </div>
-      <div class="timeline-right">
-        <ul class="timeline-achievements">
-          <li>Sales Conversion improved from 2% → 12%</li>
-          <li>Launched India's First Online Scholarship Test (BNAT)</li>
-          <li>Built India's Largest Online Mock Test Series (AIM)</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-company">Resonance Eduventures</div>
-        <div class="timeline-duration">2 yrs 11 mo</div>
-      </div>
-      <div class="timeline-spine">
-        <div class="timeline-dot"></div>
-        <div class="timeline-line"></div>
-      </div>
-      <div class="timeline-right">
-        <ul class="timeline-achievements">
-          <li>CEO's Office — Strategy &amp; Projects</li>
-          <li>Lead Funnel Transformation across 46 locations pan-India</li>
-          <li>Student Attrition reduced from 45% → 4.5%</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-left">
-        <div class="timeline-company">Ericsson India</div>
-        <div class="timeline-duration">2 yrs</div>
-      </div>
-      <div class="timeline-spine">
-        <div class="timeline-dot"></div>
-        <div class="timeline-line"></div>
-      </div>
-      <div class="timeline-right">
-        <ul class="timeline-achievements">
-          <li>System Administration of Operation Support Subsystems</li>
-          <li>Consistent performance in troubleshooting network faults</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <!-- EDUCATION -->
-  <div style="margin-top: 72px;">
-    <div class="section-label">Alma Mater</div>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <div class="edu-school">IIM Ahmedabad</div>
-        <div class="edu-degree">PGDM — General Management · 2015–17</div>
-        <div class="edu-detail">Cultural &amp; Social Affairs Secretary, Student Affairs Council</div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-school">BIT Mesra</div>
-        <div class="edu-degree">B.E. — Electronics &amp; Communication · 2007–12</div>
-        <div class="edu-detail">Recipient of Central Sector Scholarship</div>
-      </div>
+    <div class="cards4 reveal">
+      <div class="card"><div class="t">Practitioners, not trainers</div><div class="d">Led by operators who scaled real companies — OYO, LEAD, BYJU'S, StoreKing, Resonance — not career trainers reading slides.</div></div>
+      <div class="card"><div class="t">Real startup problems</div><div class="d">Actual scaling crises from modern Indian startups — the calls that built real verticals, not decades-old textbook cases.</div></div>
+      <div class="card"><div class="t">AI-integrated</div><div class="d">Students use AI on real decisions in the room — learning where it helps, where it misses, and why judgment still wins.</div></div>
+      <div class="card"><div class="t">Decision under pressure</div><div class="d">Critical thinking built the only way it sticks — by making the call live, defending it, and owning the outcome.</div></div>
     </div>
   </div>
 </section>
 
-<hr class="section-divider" />
-
-<!-- BLOG -->
-<section id="blog">
-  <div class="section-label">Writing</div>
-  <h2 class="section-heading">Stories from the field</h2>
-
-  <div class="blog-grid">
-    <a href="blog-scholarship-test.html" class="blog-card">
-      <div class="blog-num">01</div>
-      <div class="blog-text">
-        <div class="blog-title">Building India's Largest Online Scholarship Test</div>
-        <div class="blog-excerpt">No playbook. No benchmark. Just a problem to solve at national scale. Here's what happened when we shipped anyway.</div>
+<!-- S3 FOUNDERS -->
+<section class="sec sec-cream" style="padding-top:0;">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <span class="eyebrow" style="color:var(--orange);">Who runs the room</span>
       </div>
-      <div class="blog-arrow">→</div>
-    </a>
-
-    <a href="blog-leading-metrics.html" class="blog-card">
-      <div class="blog-num">02</div>
-      <div class="blog-text">
-        <div class="blog-title">Importance of Leading Metrics &amp; Early Signalling</div>
-        <div class="blog-excerpt">We had all the signals. We just weren't looking at the right ones. One school's quiet exit taught us how retention is really lost.</div>
+      <h2 class="head" style="margin-bottom:18px;">Taught by operators who built<br>and scaled real companies.</h2>
+      <p class="lead" style="color:var(--green);">Not career trainers. Two people who made these calls under real pressure — and now teach students to do the same.</p>
+    </div>
+    <div class="founders reveal">
+      <div class="founder">
+        <div class="photo"><img src="images/vibhanshu.png" alt="Vibhanshu Pratap Singh" style="width:100%;height:100%;object-fit:cover;border-radius:12px;"></div>
+        <div class="name">Vibhanshu Pratap Singh</div>
+        <div class="cred">BITS Pilani · 13+ yrs · OYO, LEAD, StoreKing</div>
+        <div class="bio"> Revenue Ops leader who has built and scaled growth and operations from the ground up across consumer and edtech businesses. </div>
       </div>
-      <div class="blog-arrow">→</div>
-    </a>
-
-    <a href="blog-trust-architecture.html" class="blog-card">
-      <div class="blog-num">03</div>
-      <div class="blog-text">
-        <div class="blog-title">Operations is Trust Architecture</div>
-        <div class="blog-excerpt">65,000 teachers. 5,500 schools. One national stage. The hardest part wasn't logistics — it was making the game feel fair.</div>
+      <div class="founder">
+        <div class="photo"><img src="images/ankit.png" alt="Vibhanshu Pratap Singh" style="width:100%;height:100%;object-fit:cover;border-radius:12px;"></div>
+        <div class="name">Ankit Lakra</div>
+        <div class="cred">IIM-A · BIT Mesra · 10+ yrs · EdTech, Test Prep </div>
+        <div class="bio"> Obsessed with customer experience, built national level customer engagement programs for growth, onboarding and retention in EdTech. </div>
       </div>
-      <div class="blog-arrow">→</div>
-    </a>
-
-    <a href="blog-first-90-days.html" class="blog-card">
-      <div class="blog-num">04</div>
-      <div class="blog-text">
-        <div class="blog-title">Customer Retention is Decided in the First 90 Days</div>
-        <div class="blog-excerpt">We thought we had a product problem. Turns out, we had an onboarding problem. Here's how we figured it out — and fixed it.</div>
-      </div>
-      <div class="blog-arrow">→</div>
-    </a>
-
-    <a href="blog-iceberg-problem.html" class="blog-card">
-      <div class="blog-num">05</div>
-      <div class="blog-text">
-        <div class="blog-title">The Iceberg Problem</div>
-        <div class="blog-excerpt">Firefighting is useful. Firefighting as a habit is how companies lose their soul. On proxy metrics, real outcomes, and what gets missed.</div>
-      </div>
-      <div class="blog-arrow">→</div>
-    </a>
+    </div>
+    <p class="reveal" style="text-align:center;max-width:620px;margin:36px auto 0;font-size:15px;color:var(--green);line-height:1.7;opacity:.85;">Between them, 23 years of running businesses — the scars, the calls, and the lessons that no textbook carries.</p>
   </div>
 </section>
 
-<hr class="section-divider" />
-
-<!-- AI PROJECTS -->
-<section id="projects">
-  <div class="section-label">AI Projects</div>
-  <h2 class="section-heading">Tools built from real problems</h2>
-
-  <div class="projects-grid">
-    <a href="https://retention-risk-tool.vercel.app/" target="_blank" rel="noopener" class="project-card">
-      <div class="project-tag">Weighted Scoring Model</div>
-      <div class="project-name">Retention Risk Tool</div>
-      <div class="project-desc">Scores customer accounts across leading indicators — usage, engagement, relationship health — to surface at-risk accounts before renewal conversations begin.</div>
-      <div class="project-link">View Project →</div>
-    </a>
-
-    <a href="https://onboarding-assistant-rho.vercel.app/" target="_blank" rel="noopener" class="project-card">
-      <div class="project-tag">RAG-Style Document Q&amp;A</div>
-      <div class="project-name">Customer Onboarding Assistant</div>
-      <div class="project-desc">An AI assistant that answers onboarding queries from internal SOPs and playbooks — reducing time-to-answer for field teams and cutting escalation load.</div>
-      <div class="project-link">View Project →</div>
-    </a>
-
-    <a href="https://engagement-report-green.vercel.app/" target="_blank" rel="noopener" class="project-card">
-      <div class="project-tag">Structured Document Generation</div>
-      <div class="project-name">Customer Engagement Report</div>
-      <div class="project-desc">Generates structured, customer-facing engagement summaries from multi-source data — automating a report that previously took field managers hours to produce.</div>
-      <div class="project-link">View Project →</div>
-    </a>
-
-    <a href="https://test-generator-nine.vercel.app/" target="_blank" rel="noopener" class="project-card">
-      <div class="project-tag">No-Code Automation</div>
-      <div class="project-name">Online Test Generator</div>
-      <div class="project-desc">Converts any uploaded document into a structured test with questions, options, and answer keys — built for educators who need to create assessments at scale.</div>
-      <div class="project-link">View Project →</div>
-    </a>
+<!-- S4 PROBLEM -->
+<section class="sec sec-green">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <span class="eyebrow" style="color:var(--orange-light);">The problem</span>
+      </div>
+      <h2 class="head" style="color:var(--cream-2);">Students graduate knowing business.<br>Almost <span style="color:var(--orange-light);">none</span> can actually run it.</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="big">42.6%</div><div class="lbl">of Indian graduates are employable. More than half need re-training before they add value.</div></div>
+      <div class="stat"><div class="big">82%</div><div class="lbl">of employers struggle to find right-fit talent — graduates who can think, not just recall.</div></div>
+      <div class="stat"><div class="big">#1</div><div class="lbl">missing skills employers name: communication and critical thinking — the instincts theory never builds.</div></div>
+    </div>
+    <div class="reframe reveal">
+      <div class="big">The gap isn't knowledge.<br>It's the <span style="color:var(--orange-light);">instinct to use it</span>.</div>
+      <div class="p">Four years of college builds theoretical literacy — definitions, frameworks, models. It does not build the instinct to read a real situation, make a call under pressure, and own what happens next. That instinct is the thing employers pay for. It's the thing a degree can't teach. And it's the only thing we build.</div>
+      <div class="src">Source: Mercer-Mettl India Graduate Skill Index, 2025</div>
+    </div>
   </div>
 </section>
 
-<hr class="section-divider" />
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">Contact</div>
-  <h2 class="section-heading">Let's talk</h2>
-  <div class="contact-inner">
-    <p>If you're building something that needs sharp operations thinking — or just want to exchange notes on EdTech, retention, or systems — I'd be glad to hear from you.</p>
-    <div class="contact-links">
-      <div class="contact-row">
-        <span class="contact-label">Email</span>
-        <a href="mailto:p15ankitl@iima.ac.in" class="contact-value">p15ankitl@iima.ac.in</a>
+<!-- S5 PEDAGOGY -->
+<section class="sec sec-cream">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <span class="eyebrow" style="color:var(--orange);">How we teach</span>
       </div>
-      <div class="contact-row">
-        <span class="contact-label">LinkedIn</span>
-        <a href="https://www.linkedin.com/in/ankit-sourabh-lakra-1b8520119" target="_blank" rel="noopener" class="contact-value">ankit-sourabh-lakra</a>
+      <h2 class="head" style="margin-bottom:20px;">We don't teach one subject.<br>We teach you to run the whole business.</h2>
+      <p class="lead" style="color:var(--green);">A founder, an owner, a chief of staff — they don't get to pick one function. They read the whole board and make the call. Our method trains that: not applying a framework like theory, but making real decisions under pressure and executing them on the ground.</p>
+    </div>
+    <div class="ai-ring reveal">
+      <div class="ai-ring-label">AI runs through every step</div>
+      <div class="steps">
+        <div class="step"><div class="top"><span class="num">1</span><span class="nm">See It</span></div><div class="d">Read a real business problem. Separate symptom from root cause. Look through three lenses — operations, customer, finance — on the same situation.</div></div>
+        <div class="step"><div class="top"><span class="num">2</span><span class="nm">Decide It</span></div><div class="d">Enter The Arena. Choose under pressure with incomplete information. Defend your reasoning, then see the real consequence of the call you made.</div></div>
+        <div class="step"><div class="top"><span class="num">3</span><span class="nm">Do It</span></div><div class="d">Turn the decision into action. Build a 48-hour plan, sequence the priorities, and communicate the call upward the way an operator has to.</div></div>
+      </div>
+      <div class="ai-band">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M19 5l-2.5 2.5M7.5 16.5L5 19"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <span>At each step, students use AI on the real task — then find what it missed. AI sharpens the thinking; the judgment stays human.</span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--green);opacity:.6;margin-bottom:44px;">Every session runs this method — regardless of domain or format.</div>
+    <div class="outcomes reveal">
+      <div class="seclogo" style="justify-content:center;margin-bottom:28px;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <span class="eyebrow" style="color:var(--orange-light);">What students walk out with</span>
+      </div>
+      <div class="outcomes-grid">
+        <div class="outcome">
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="t">The right mental models</div>
+          <div class="d">Transferable instincts for reading any business function — built through live simulations, not lectures.</div>
+        </div>
+        <div class="outcome">
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="t">AI's real impact on decisions</div>
+          <div class="d">Not generic AI fluency — a clear grasp of how AI changes the actual business call, and where human judgment still wins.</div>
+        </div>
+        <div class="outcome">
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="t">Mentorship with veterans</div>
+          <div class="d">Direct time with operators who have actually built and scaled companies — not career trainers.</div>
+        </div>
+        <div class="outcome">
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="t">Sharper judgment under pressure</div>
+          <div class="d">The ability to think critically and decide fast when the picture is incomplete and the clock is running.</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  © 2026 Ankit Sourabh Lakra &nbsp;·&nbsp; Solvedstories.in
-</footer>
+<!-- S6 DOMAINS -->
+<section class="sec sec-green">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <span class="eyebrow" style="color:var(--orange-light);">The six domains</span>
+      </div>
+      <h2 class="head" style="color:var(--cream-2);margin-bottom:16px;">A founder doesn't pick one.<br>They read all six at once.</h2>
+      <p class="lead" style="color:var(--mint);">Every real decision pulls on more than one function. Tap a domain to see the kind of call students have to make.</p>
+    </div>
+    <div id="domains-radial" class="reveal">
+      <svg id="spokes" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      <div id="hub">
+        <svg width="36" height="26" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg>
+        <div class="hubname">The Founder's View</div>
+        <div class="hubsub">Tap a domain &rarr;</div>
+      </div>
+      <div class="dnode" data-name="Sales" data-q="Your best region's numbers just fell 30% in a month. Where do you look first?"></div>
+      <div class="dnode" data-name="Marketing" data-q="Spend doubled, leads stayed flat. Cut the budget, change the channel, or fix the message?"></div>
+      <div class="dnode" data-name="Operations" data-q="Cost per unit climbs as you scale. What do you fix first when it's all breaking at once?"></div>
+      <div class="dnode" data-name="Strategy" data-q="A competitor just undercut your price. Match, hold, or change the game entirely?"></div>
+      <div class="dnode" data-name="Finance" data-q="Cash runs out in four months. Which levers do you pull — and which quietly kill the business?"></div>
+      <div class="dnode" data-name="Admin" data-q="Two key people quit in the same week. How do you keep the business running?"></div>
+    </div>
+    <div id="domains-mobile"></div>
+  </div>
+</section>
 
+<!-- S7 PROGRAMS -->
+<section class="sec sec-cream" id="programs">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <span class="eyebrow" style="color:var(--orange);">Our programs</span>
+      </div>
+      <h2 class="head" style="margin-bottom:16px;">Three ways to bring the room<br>to your campus.</h2>
+      <p class="lead" style="color:var(--green);">Online or offline. Each goes one level deeper than the last.</p>
+    </div>
+    <div class="programs reveal">
+      <div class="prog">
+        <div class="pname">Spark</div><div class="pmeta">3 hours · guest lecture</div>
+        <div class="pdesc">A glimpse into the room. One core simulation, one domain — built to spark critical thinking and show students how real business decisions get made.</div>
+        <div class="plist">✓ One live simulation<br>✓ AI in the room<br>✓ Online or offline<br>✓ Best when time is short</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹15,000</div>
+        <a href="#cta" class="btn btn-green" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
+      </div>
+      <div class="prog feature">
+        <div class="badge">Most popular</div>
+        <div class="pname">Full Day</div><div class="pmeta">1 day · core program</div>
+        <div class="pdesc">A deeper build. Work with the founders on live data and real projects across key functions — decide, defend, and execute real business actions.</div>
+        <div class="plist">✓ Multiple simulations + capstone<br>✓ Standalone AI block<br>✓ Certificate included<br>✓ Real projects, live data</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹75,000</div>
+        <a href="#cta" class="btn btn-orange" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
+      </div>
+      <div class="prog">
+        <div class="pname">Weekend Sprint</div><div class="pmeta">2–3 days · immersive</div>
+        <div class="pdesc">The full experience, customised to your college. Students live, drive, and run a business across all six domains over multiple days — the closest thing to operating before they graduate.</div>
+        <div class="plist">✓ All six domains<br>✓ Multi-day simulations<br>✓ 90-day personal plan<br>✓ Named graduation + alumni</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹1,25,000</div>
+        <a href="#cta" class="btn btn-green" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:13px;color:var(--green);opacity:.6;margin-top:24px;">All programs available online or offline · Final pricing shared in proposal</div>
+  </div>
+</section>
+
+<!-- S8 WHY US -->
+<section class="sec sec-cream" style="padding-top:0;">
+  <div class="wrap">
+    <div class="center-head reveal" style="margin-bottom:40px;">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <span class="eyebrow" style="color:var(--orange);">Why The Founders Room</span>
+      </div>
+      <h2 class="head">The only practical-learning program<br>built like the real thing.</h2>
+    </div>
+    <div class="why-claim reveal"><div class="t">Most college programs teach <em>about</em> business. We make students <em>run</em> it — economically, and at a depth that lets every student judge whether this path is really for them, the right way.</div></div>
+    <div class="why3 reveal">
+      <div class="c"><div class="t">Lived, not read</div><div class="d">Scenarios from real companies, debriefed by the people who lived them — "here's what I did, and what I'd do differently now."</div></div>
+      <div class="c"><div class="t">AI on real tasks</div><div class="d">Not an AI lecture — students use AI inside live decisions and learn exactly where it helps and where it fails.</div></div>
+      <div class="c"><div class="t">Instincts that transfer</div><div class="d">One-line mental models students still use years into their careers — not facts they forget after the exam.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S9 COLLEGES -->
+<section class="sec sec-green" id="colleges">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <div class="seclogo" style="justify-content:center;">
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <span class="eyebrow" style="color:var(--orange-light);">For colleges</span>
+      </div>
+      <h2 class="head" style="color:var(--cream-2);margin-bottom:18px;">More than a workshop —<br>a lasting industry linkage.</h2>
+      <p class="lead" style="color:var(--mint);">Your institution gains a real relationship with operators who've built companies — and students get the one thing internships rarely deliver: live, consequential decision-making.</p>
+    </div>
+    <div class="colleges reveal">
+      <div class="c"><div class="t">Credible linkage</div><div class="d">A standing relationship with high-pedigree industry practitioners — a connection the college keeps, not a one-off event.</div></div>
+      <div class="c"><div class="t">Career-ready thinking</div><div class="d">Measurable growth in critical thinking and decision-making — the skills recruiters test for in GD/PI and on the job.</div></div>
+      <div class="c"><div class="t">Beyond an internship</div><div class="d">Live market experience in the room — real problems with real stakes, not the vague tasks most internships hand out.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- S10 CTA -->
+<section id="cta">
+  <div class="wrap">
+    <div class="seclogo" style="justify-content:center;">
+      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#0F6E56"/></svg>
+      <span style="font-size:16px;font-weight:700;color:var(--green);">The Founders Room</span>
+    </div>
+    <h2>Bring The Founders Room<br>to your campus.</h2>
+    <div class="sub">Tell us your college, your students, and the time you have. We'll send a tailored proposal.</div>
+    <a href="mailto:hello@thefoundersroom.in" class="btn btn-orange" style="font-size:16px;padding:16px 40px;">Request a proposal &nbsp;&rarr;</a>
+    <div class="sign">Be the one who calls it right.</div>
+    <footer>
+      <span>© The Founders Room 2026</span>
+      <span><a href="mailto:hello@thefoundersroom.in">hello@thefoundersroom.in</a> · LinkedIn</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+/* progress bar + nav */
+var nav=document.getElementById('nav'),navLogo=document.getElementById('navLogo'),prog=document.getElementById('progress');
+function onScrollGlobal(){
+  var st=window.scrollY||document.documentElement.scrollTop;
+  var h=document.documentElement.scrollHeight-window.innerHeight;
+  prog.style.width=(h>0?(st/h*100):0)+'%';
+  if(st>60){nav.classList.add('scrolled');navLogo.classList.add('show');}
+  else{nav.classList.remove('scrolled');navLogo.classList.remove('show');}
+}
+window.addEventListener('scroll',onScrollGlobal,{passive:true});
+
+/* HERO scroll-driven — robust calc tied to #hero position */
+(function(){
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  var hero=document.getElementById('hero');
+  var lb=document.getElementById('lb'),rb=document.getElementById('rb');
+  var dot=document.getElementById('dot'),l1=document.getElementById('l1'),l2=document.getElementById('l2');
+  var tag=document.getElementById('hero-tag'),head=document.getElementById('hero-head');
+  var bg=document.getElementById('hero-bg'),vig=document.getElementById('hero-vignette'),cue=document.getElementById('scroll-cue');
+
+  function bracket(el,xLeft,top,bottom,armOut,dir){
+    // dir: -1 left bracket (arms point right/in), +1 right bracket (arms point left/in)
+    if(dir<0){
+      el.setAttribute('d','M'+(xLeft+armOut)+' '+top+' H'+xLeft+' V'+bottom+' H'+(xLeft+armOut));
+    }else{
+      el.setAttribute('d','M'+(xLeft-armOut)+' '+top+' H'+xLeft+' V'+bottom+' H'+(xLeft-armOut));
+    }
+  }
+
+  function render(t){
+    // brackets at rest near center (logo), spread outward as t grows
+    var leftX=lerp(196,86,t);   // left bracket spine moves left
+    var rightX=lerp(404,514,t); // right bracket spine moves right
+    bracket(lb,leftX,60,180,18,-1);
+    bracket(rb,rightX,60,180,18,1);
+
+    var nameT=clamp((t-0.45)/0.55);
+    l1.setAttribute('opacity',nameT);l2.setAttribute('opacity',nameT);
+
+    // dot: inside right bracket at rest (cx 372) -> full stop after Room
+    var dotX=lerp(372,360,t);
+    var dotY=lerp(120,162,nameT);
+    dot.setAttribute('cx',dotX);dot.setAttribute('cy',dotY);
+    dot.setAttribute('r',lerp(6,6,t));
+    dot.setAttribute('fill', nameT>0.5 ? '#0F6E56' : '#9FE1CB');
+
+    bg.style.opacity=t*0.92;
+    vig.style.opacity=t;
+    tag.style.opacity=clamp((t-0.55)/0.2);
+    head.style.opacity=clamp((t-0.74)/0.26);
+    cue.style.opacity=clamp(1-t/0.12);
+  }
+
+  function update(){
+    var rect=hero.getBoundingClientRect();
+    var scrollable=hero.offsetHeight-window.innerHeight; // 300vh - 100vh = 200vh
+    var t=clamp((-rect.top)/scrollable);
+    render(t);
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  render(0);update();onScrollGlobal();
+})();
+
+/* DOMAINS radial */
+(function(){
+  var nodes=Array.prototype.slice.call(document.querySelectorAll('.dnode'));
+  var spokes=document.getElementById('spokes');
+  if(!spokes)return;
+  var cx=300,cy=300,R=218,n=nodes.length;
+  nodes.forEach(function(node,i){
+    var angle=(-90+i*(360/n))*Math.PI/180;
+    var x=cx+R*Math.cos(angle),y=cy+R*Math.sin(angle);
+    node.style.left=(x/600*100)+'%';node.style.top=(y/600*100)+'%';
+    var outX=Math.cos(angle),outY=Math.sin(angle);
+    var pop='<div class="pop" style="'+
+      (outX>0.3?'left:115px;':outX<-0.3?'right:115px;':'left:50%;margin-left:-105px;')+
+      (outY>0.3?'top:70px;':outY<-0.3?'bottom:70px;':'top:50%;transform:translateY(-50%);')+
+      '"><b>'+node.getAttribute('data-name')+'</b>'+node.getAttribute('data-q')+'</div>';
+    node.innerHTML='<span>'+node.getAttribute('data-name')+'</span>'+pop;
+    var line=document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',cx);line.setAttribute('y1',cy);line.setAttribute('x2',x);line.setAttribute('y2',y);
+    line.setAttribute('stroke','rgba(159,225,203,0.18)');line.setAttribute('stroke-width','1.5');
+    spokes.appendChild(line);
+    function activate(){nodes.forEach(function(nn){nn.classList.remove('active');});node.classList.add('active');}
+    node.addEventListener('mouseenter',activate);
+    node.addEventListener('click',function(e){e.stopPropagation();activate();});
+  });
+  document.addEventListener('click',function(){nodes.forEach(function(nn){nn.classList.remove('active');});});
+  var ml=document.getElementById('domains-mobile');
+  nodes.forEach(function(node){
+    var c=document.createElement('div');c.className='dm-card';
+    c.innerHTML='<div class="nm">'+node.getAttribute('data-name')+'</div><div class="q">'+node.getAttribute('data-q')+'</div>';
+    ml.appendChild(c);
+  });
+})();
+
+/* reveal on scroll */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:0.12});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
