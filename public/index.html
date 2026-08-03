@@ -51,7 +51,7 @@
   /* ============ HERO ============ */
   #hero{position:relative;height:300vh;background:var(--green-deep);}
   #hero-sticky{position:sticky;top:0;height:100vh;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;overflow:hidden;}
-  #hero-bg{position:absolute;inset:24px;border-radius:14px;opacity:0;background:linear-gradient(135deg,#F5EDE4 0%,#EAD9C6 45%,#F0E4D6 100%);}
+  #hero-bg{position:absolute;inset:24px;border-radius:14px;opacity:0;background-image: url('images/hero-bg.png'); background-size: cover;background-position: center;background-repeat: no-repeat;}
   #hero-vignette{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 70px var(--green-deep);}
   .hero-content{position:relative;z-index:5;width:100%;max-width:680px;}
   #hero-svg{width:min(88vw,600px);height:auto;display:block;margin:0 auto;}
@@ -59,8 +59,8 @@
   @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
   #hero-tag{margin-top:14px;opacity:0;font-size:clamp(14px,2.4vw,19px);letter-spacing:4px;color:var(--orange);font-weight:500;text-transform:uppercase;}
   #hero-head{opacity:0;margin-top:24px;}
-  #hero-head .h{font-size:clamp(21px,3.6vw,31px);font-weight:700;color:var(--ink);line-height:1.25;letter-spacing:-.6px;}
-  #hero-head .s{font-size:clamp(14px,2vw,16px);color:#3C6B5E;line-height:1.6;margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto;}
+  #hero-head .h{font-size:clamp(21px,3.6vw,31px);font-weight:700;color:var(--cream);line-height:1.25;letter-spacing:-.6px;}
+  #hero-head .s{font-size:clamp(14px,2vw,16px);color:var(--cream);line-height:1.6;margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto;}
   #hero-head .b{margin-top:24px;font-size:15px;padding:13px 30px;}
 
   .sec{padding:clamp(54px,8vw,80px) 0;}
@@ -178,9 +178,9 @@
   <div class="wrap nav-inner">
     <div class="nav-logo" id="navLogo">
       <svg width="34" height="24" viewBox="0 0 40 28" aria-hidden="true">
-        <path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/>
+        <path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="23" cy="14" r="2.3" fill="#9FE1CB"/>
       </svg>
       <span>The Founders Room</span>
     </div>
@@ -205,8 +205,8 @@
         <!-- RIGHT bracket (spreads right) -->
         <path id="rb" d="M386 60 H404 V180 H386" fill="none" stroke="#E8825A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
         <!-- wordmark, revealed between brackets -->
-        <text id="l1" x="300" y="112" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#06463A" opacity="0" style="letter-spacing:-1.5px;">The Founders</text>
-        <text id="l2" x="297" y="162" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#0F6E56" opacity="0" style="letter-spacing:-1.5px;">Room</text>
+        <text id="l1" x="300" y="112" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#FBF0E7" opacity="0" style="letter-spacing:-1.5px;">The Founders</text>
+        <text id="l2" x="297" y="162" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="46" font-weight="700" fill="#F5EDE4" opacity="0" style="letter-spacing:-1.5px;">Room</text>
         <!-- dot: inside right bracket at rest -> full stop after Room -->
         <circle id="dot" cx="372" cy="120" r="6" fill="#9FE1CB"/>
       </svg>
@@ -228,7 +228,7 @@
     <div class="twocol reveal">
       <div>
         <div class="seclogo">
-          <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+          <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#0F6E56"/></svg>
           <span class="eyebrow" style="color:var(--orange);">That's what we do</span>
         </div>
         <h2 class="head" style="margin-bottom:22px;">We don't lecture business —<br>we simulate it.</h2>
@@ -255,7 +255,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#0F6E56"/></svg>
         <span class="eyebrow" style="color:var(--orange);">Who runs the room</span>
       </div>
       <h2 class="head" style="margin-bottom:18px;">Taught by operators who built<br>and scaled real companies.</h2>
@@ -284,7 +284,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#9FE1CB"/></svg>
         <span class="eyebrow" style="color:var(--orange-light);">The problem</span>
       </div>
       <h2 class="head" style="color:var(--cream-2);">Students graduate knowing business.<br>Almost <span style="color:var(--orange-light);">none</span> can actually run it.</h2>
@@ -292,11 +292,11 @@
     <div class="stats reveal">
       <div class="stat"><div class="big">42.6%</div><div class="lbl">of Indian graduates are employable. More than half need re-training before they add value.</div></div>
       <div class="stat"><div class="big">82%</div><div class="lbl">of employers struggle to find right-fit talent — graduates who can think, not just recall.</div></div>
-      <div class="stat"><div class="big">#1</div><div class="lbl">missing skills employers name: communication and critical thinking — the instincts theory never builds.</div></div>
+      <div class="stat"><div class="big">#1</div><div class="lbl">missing skills are effective communication and decision making with the right critical and analytical thinking.</div></div>
     </div>
     <div class="reframe reveal">
       <div class="big">The gap isn't knowledge.<br>It's the <span style="color:var(--orange-light);">instinct to use it</span>.</div>
-      <div class="p">Four years of college builds theoretical literacy — definitions, frameworks, models. It does not build the instinct to read a real situation, make a call under pressure, and own what happens next. That instinct is the thing employers pay for. It's the thing a degree can't teach. And it's the only thing we build.</div>
+      <div class="p">Two years of college builds theoretical literacy — definitions, frameworks, models. It does not build the instinct to read a real situation, make a call under pressure, and own what happens next. That instinct is the thing employers pay for. It's the thing a degree can't teach. And it's the only thing we build.</div>
       <div class="src">Source: Mercer-Mettl India Graduate Skill Index, 2025</div>
     </div>
   </div>
@@ -307,7 +307,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#0F6E56"/></svg>
         <span class="eyebrow" style="color:var(--orange);">How we teach</span>
       </div>
       <h2 class="head" style="margin-bottom:20px;">We don't teach one subject.<br>We teach you to run the whole business.</h2>
@@ -328,27 +328,27 @@
     <div style="text-align:center;font-size:13px;color:var(--green);opacity:.6;margin-bottom:44px;">Every session runs this method — regardless of domain or format.</div>
     <div class="outcomes reveal">
       <div class="seclogo" style="justify-content:center;margin-bottom:28px;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#9FE1CB"/></svg>
         <span class="eyebrow" style="color:var(--orange-light);">What students walk out with</span>
       </div>
       <div class="outcomes-grid">
         <div class="outcome">
-          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
           <div class="t">The right mental models</div>
           <div class="d">Transferable instincts for reading any business function — built through live simulations, not lectures.</div>
         </div>
         <div class="outcome">
-          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
           <div class="t">AI's real impact on decisions</div>
           <div class="d">Not generic AI fluency — a clear grasp of how AI changes the actual business call, and where human judgment still wins.</div>
         </div>
         <div class="outcome">
-          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
           <div class="t">Mentorship with veterans</div>
           <div class="d">Direct time with operators who have actually built and scaled companies — not career trainers.</div>
         </div>
         <div class="outcome">
-          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
+          <div class="mark"><svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#9FE1CB"/></svg></div>
           <div class="t">Sharper judgment under pressure</div>
           <div class="d">The ability to think critically and decide fast when the picture is incomplete and the clock is running.</div>
         </div>
@@ -362,7 +362,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#9FE1CB"/></svg>
         <span class="eyebrow" style="color:var(--orange-light);">The six domains</span>
       </div>
       <h2 class="head" style="color:var(--cream-2);margin-bottom:16px;">A founder doesn't pick one.<br>They read all six at once.</h2>
@@ -371,7 +371,7 @@
     <div id="domains-radial" class="reveal">
       <svg id="spokes" viewBox="0 0 600 600" aria-hidden="true"></svg>
       <div id="hub">
-        <svg width="36" height="26" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#9FE1CB"/></svg>
+        <svg width="36" height="26" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#9FE1CB"/></svg>
         <div class="hubname">The Founder's View</div>
         <div class="hubsub">Tap a domain &rarr;</div>
       </div>
@@ -380,7 +380,7 @@
       <div class="dnode" data-name="Operations" data-q="Cost per unit climbs as you scale. What do you fix first when it's all breaking at once?"></div>
       <div class="dnode" data-name="Strategy" data-q="A competitor just undercut your price. Match, hold, or change the game entirely?"></div>
       <div class="dnode" data-name="Finance" data-q="Cash runs out in four months. Which levers do you pull — and which quietly kill the business?"></div>
-      <div class="dnode" data-name="Admin" data-q="Two key people quit in the same week. How do you keep the business running?"></div>
+      <div class="dnode" data-name="HR" data-q="Two key people quit in the same week. How do you keep the business running?"></div>
     </div>
     <div id="domains-mobile"></div>
   </div>
@@ -391,7 +391,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#0F6E56"/></svg>
         <span class="eyebrow" style="color:var(--orange);">Our programs</span>
       </div>
       <h2 class="head" style="margin-bottom:16px;">Three ways to bring the room<br>to your campus.</h2>
@@ -402,7 +402,7 @@
         <div class="pname">Spark</div><div class="pmeta">3 hours · guest lecture</div>
         <div class="pdesc">A glimpse into the room. One core simulation, one domain — built to spark critical thinking and show students how real business decisions get made.</div>
         <div class="plist">✓ One live simulation<br>✓ AI in the room<br>✓ Online or offline<br>✓ Best when time is short</div>
-        <div class="pfrom">Starting from</div><div class="pprice">₹15,000</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹25,000 [Online]</div><div class="pprice">₹35,000 [Offline]</div><div class="pfrom">Offline- College bears travel expenses</div>
         <a href="#cta" class="btn btn-green" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
       </div>
       <div class="prog feature">
@@ -410,14 +410,14 @@
         <div class="pname">Full Day</div><div class="pmeta">1 day · core program</div>
         <div class="pdesc">A deeper build. Work with the founders on live data and real projects across key functions — decide, defend, and execute real business actions.</div>
         <div class="plist">✓ Multiple simulations + capstone<br>✓ Standalone AI block<br>✓ Certificate included<br>✓ Real projects, live data</div>
-        <div class="pfrom">Starting from</div><div class="pprice">₹75,000</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹50,000 [Online]</div><div class="pprice">₹45,000 [Offline]</div><div class="pfrom">Offline- College bears travel expenses</div>
         <a href="#cta" class="btn btn-orange" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
       </div>
       <div class="prog">
-        <div class="pname">Weekend Sprint</div><div class="pmeta">2–3 days · immersive</div>
+        <div class="pname">Weekend Sprint</div><div class="pmeta">2 days · immersive</div>
         <div class="pdesc">The full experience, customised to your college. Students live, drive, and run a business across all six domains over multiple days — the closest thing to operating before they graduate.</div>
         <div class="plist">✓ All six domains<br>✓ Multi-day simulations<br>✓ 90-day personal plan<br>✓ Named graduation + alumni</div>
-        <div class="pfrom">Starting from</div><div class="pprice">₹1,25,000</div>
+        <div class="pfrom">Starting from</div><div class="pprice">₹1,50,000 [Offline]</div><div class="pfrom">Offline- College bears travel expenses</div>
         <a href="#cta" class="btn btn-green" style="padding:12px;text-align:center;width:100%;font-size:14px;">Request proposal</a>
       </div>
     </div>
@@ -430,7 +430,7 @@
   <div class="wrap">
     <div class="center-head reveal" style="margin-bottom:40px;">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#0F6E56"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#0F6E56"/></svg>
         <span class="eyebrow" style="color:var(--orange);">Why The Founders Room</span>
       </div>
       <h2 class="head">The only practical-learning program<br>built like the real thing.</h2>
@@ -449,7 +449,7 @@
   <div class="wrap">
     <div class="center-head reveal">
       <div class="seclogo" style="justify-content:center;">
-        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.3" fill="#9FE1CB"/></svg>
+        <svg width="30" height="22" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#E8825A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.3" fill="#9FE1CB"/></svg>
         <span class="eyebrow" style="color:var(--orange-light);">For colleges</span>
       </div>
       <h2 class="head" style="color:var(--cream-2);margin-bottom:18px;">More than a workshop —<br>a lasting industry linkage.</h2>
@@ -467,7 +467,7 @@
 <section id="cta">
   <div class="wrap">
     <div class="seclogo" style="justify-content:center;">
-      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M14 4 H6 V24 H14" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 4 H34 V24 H26" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2.6" fill="#0F6E56"/></svg>
+      <svg width="40" height="28" viewBox="0 0 40 28" aria-hidden="true"><path d="M15 4 H12 V24 H15" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 4 H28 V24 H25" fill="none" stroke="#D85A30" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="14" r="2.6" fill="#0F6E56"/></svg>
       <span style="font-size:16px;font-weight:700;color:var(--green);">The Founders Room</span>
     </div>
     <h2>Bring The Founders Room<br>to your campus.</h2>
@@ -514,8 +514,8 @@ window.addEventListener('scroll',onScrollGlobal,{passive:true});
 
   function render(t){
     // brackets at rest near center (logo), spread outward as t grows
-    var leftX=lerp(196,86,t);   // left bracket spine moves left
-    var rightX=lerp(404,514,t); // right bracket spine moves right
+    var leftX=lerp(250,86,t);   // left bracket spine moves left 196
+    var rightX=lerp(350,514,t); // right bracket spine moves right 404
     bracket(lb,leftX,60,180,18,-1);
     bracket(rb,rightX,60,180,18,1);
 
@@ -523,13 +523,13 @@ window.addEventListener('scroll',onScrollGlobal,{passive:true});
     l1.setAttribute('opacity',nameT);l2.setAttribute('opacity',nameT);
 
     // dot: inside right bracket at rest (cx 372) -> full stop after Room
-    var dotX=lerp(372,360,t);
+    var dotX=lerp(rightX - 20,360,t);
     var dotY=lerp(120,162,nameT);
     dot.setAttribute('cx',dotX);dot.setAttribute('cy',dotY);
     dot.setAttribute('r',lerp(6,6,t));
     dot.setAttribute('fill', nameT>0.5 ? '#0F6E56' : '#9FE1CB');
 
-    bg.style.opacity=t*0.92;
+    bg.style.opacity=t*0.2;
     vig.style.opacity=t;
     tag.style.opacity=clamp((t-0.55)/0.2);
     head.style.opacity=clamp((t-0.74)/0.26);
